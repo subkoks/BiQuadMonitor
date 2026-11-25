@@ -8,10 +8,10 @@ Copy `docs/task-example.json` outside the tracked source or into ignored `privat
 
 ```sh
 python3 -B scripts/run_task.py private/my-task.json        # validate and show scope
-python3 -B scripts/run_task.py private/my-task.json --run  # execute with the default gpt-6-astra
+python3 -B scripts/run_task.py private/my-task.json --run  # execute with the default gpt-6.2-astra
 ```
 
-The runner uses the existing **ChatGPT login**, with explicit per-run OpenAI provider settings. It passes `--ignore-user-config`, `model_provider="openai"`, `forced_login_method="chatgpt"`, `approval_policy="never"` and the `workspace-write` sandbox. It does not inherit user provider overrides, edit global configuration or inspect authentication files. AGENTS instructions and execpolicy rules remain enabled; `--ignore-rules` is never passed. The default model is `gpt-6-astra`; select another authorized OpenAI model for one run with `--model MODEL`. The selected model and provider appear in the plan and run evidence.
+The runner uses the existing **ChatGPT login**, with explicit per-run OpenAI provider settings. It passes `--ignore-user-config`, `model_provider="openai"`, `forced_login_method="chatgpt"`, `approval_policy="never"` and the `workspace-write` sandbox. It does not inherit user provider overrides, edit global configuration or inspect authentication files. AGENTS instructions and execpolicy rules remain enabled; `--ignore-rules` is never passed. The default model is `gpt-6.2-astra`; select another authorized OpenAI model for one run with `--model MODEL`. The selected model and provider appear in the plan and run evidence.
 
 The runner requests a structured final result, keeps one active-run lock and limits agent execution to at most 30 minutes. It checks the task manifest before execution, rejecting malformed, empty, nonstring, absolute and escaping paths. It keeps the worktree and private report for review. It never commits, pushes, merges or publishes a release. No credentials or scheduler are installed.
 
@@ -27,7 +27,7 @@ A manual pilot completed on 2026-10-09 from base commit `cd69737`: Astra used th
 
 Authentication and invocation settings follow the [official non-interactive guide](https://learn.chatgpt.com/docs/non-interactive-mode) and [configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
 
-Offline runner regression checks require no Codex invocation or credentials:
+Offline runner regression checks require no Codex invocation or credentials. Run them in an environment that permits `ps -p <pid> -o stat=`; the process-group cleanup tests use it to confirm that synthetic descendants have stopped.
 
 ```sh
 python3 -B -m unittest discover -s Tests/AutomationTests -v

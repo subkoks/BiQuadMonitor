@@ -57,7 +57,7 @@ class AutomationTests(unittest.TestCase):
 
     def test_agent_command_uses_chatgpt_provider_without_user_overrides(self):
         command = run_task.agent_command(self.root, self.root / "schema.json", self.root / "result.json")
-        self.assertEqual(command[:5], ["codex", "exec", "--ignore-user-config", "--model", "gpt-6-astra"])
+        self.assertEqual(command[:5], ["codex", "exec", "--ignore-user-config", "--model", "gpt-6.2-astra"])
         overrides = [command[index + 1] for index, value in enumerate(command) if value == "-c"]
         self.assertEqual(overrides, ['model_provider="openai"', 'forced_login_method="chatgpt"', 'approval_policy="never"'])
         self.assertEqual(command[command.index("--sandbox") + 1], "workspace-write")
