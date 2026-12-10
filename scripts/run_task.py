@@ -14,7 +14,7 @@ from pathlib import Path
 from check import interruption_signals, run_command, write_evidence
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MODEL = "gpt-6-astra"
+DEFAULT_MODEL = "gpt-6.2-astra"
 
 
 def model_name(value):
@@ -215,7 +215,7 @@ You are not alone: preserve unrelated work. Do not read credentials, .env files,
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", type=Path)
-    parser.add_argument("--model", default=DEFAULT_MODEL, help="OpenAI model for this run (default: gpt-6-astra)")
+    parser.add_argument("--model", default=DEFAULT_MODEL, help="OpenAI model for this run (default: %(default)s)")
     parser.add_argument("--run", action="store_true", help="Execute the specifically approved task using existing Codex sign-in")
     args = parser.parse_args()
     try:
